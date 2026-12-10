@@ -918,7 +918,8 @@ class Client(object):
                 token["_btw_login_count"] += 1
                 return token
         password = password or self.password
-        if v > API_CHANGES["1.37.5"]:
+        v, _ = self.version()
+        if v >= API_CHANGES["1.37.5"]:
             data = self.r(
                 "/identity/accounts/prelogin", json={"email": email}, token=False
             )
