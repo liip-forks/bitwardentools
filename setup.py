@@ -28,7 +28,7 @@ READMES = [
 long_description = "\n\n".join([read(a) for a in READMES])
 classifiers = ["Programming Language :: Python", "Topic :: Software Development"]
 name = "bitwardentools"
-version = "2.0.2a0.dev2025022600"
+version = "2.0.3a0.dev2026121000"
 src_dir = "src"
 req = re.compile("^(?!(-e|#))", flags=re.I | re.M)
 install_requires = [

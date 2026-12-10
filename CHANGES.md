@@ -1,5 +1,9 @@
 ## CHANGES
 
+### 2.0.3a0.dev2026121000
+
+- Fix accounts/prelogin URI (1.37.5)
+
 ### 2.0.2a0.dev2025022600
 
 - Fix 1.31.0 version check
