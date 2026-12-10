@@ -129,7 +129,7 @@ API_CHANGES = {
     "1.27.0": _version.parse("1.27.0"),
     "1.31.0": _version.parse("1.31.0"),
     "1.33.2": _version.parse("1.33.2"),
-    "1.37.5": _version.parse("1.37.5"),
+    "1.37.4": _version.parse("1.37.4"),
 }
 
 API_KEYS = {
@@ -919,7 +919,7 @@ class Client(object):
                 return token
         password = password or self.password
         v, _ = self.version()
-        if v >= API_CHANGES["1.37.5"]:
+        if v >= API_CHANGES["1.37.4"]:
             data = self.r(
                 "/identity/accounts/prelogin", json={"email": email}, token=False
             )
