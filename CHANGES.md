@@ -1,8 +1,8 @@
 ## CHANGES
 
-### 2.0.3a0.dev2026121001
+### 2.0.3a0.dev2026121002
 
-- Fix accounts/prelogin URI (1.37.5)
+- Fix accounts/prelogin URI (>= 1.37.4)
 
 ### 2.0.2a0.dev2025022600
 
