@@ -129,6 +129,7 @@ API_CHANGES = {
     "1.27.0": _version.parse("1.27.0"),
     "1.31.0": _version.parse("1.31.0"),
     "1.33.2": _version.parse("1.33.2"),
+    "1.37.5": _version.parse("1.37.5"),
 }
 
 API_KEYS = {
@@ -917,7 +918,12 @@ class Client(object):
                 token["_btw_login_count"] += 1
                 return token
         password = password or self.password
-        data = self.r("/api/accounts/prelogin", json={"email": email}, token=False)
+        if v > API_CHANGES["1.37.5"]:
+            data = self.r(
+                "/identity/accounts/prelogin", json={"email": email}, token=False
+            )
+        else:
+            data = self.r("/api/accounts/prelogin", json={"email": email}, token=False)
         jdata = data.json()
         iterations = caseinsentive_key_search(jdata, "kdfiterations")
         hashed_password, master_key = bwcrypto.hash_password(
